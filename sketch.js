@@ -74,7 +74,7 @@ function draw() {
   
    mainCyclist.y = World.mouseY;
   
-   edges= createEdgeSprites();
+   if (!edges) edges = createEdgeSprites();
    mainCyclist .collide(edges);
   
   //code to reset the background
@@ -83,7 +83,7 @@ function draw() {
   }
   
     //code to play cycle bell sound
-  if(keyDown("space")) {
+  if(keyWentDown("space")) {
     cycleBell.play();
   }
   
@@ -148,7 +148,7 @@ function pinkCyclists(){
         player1.scale =0.06;
         player1.velocityX = -(6 + 2*distance/150);
         player1.addAnimation("opponentPlayer1",oppPink1Img);
-        player1.setLifetime=170;
+        player1.lifetime=300;
         pinkCG.add(player1);
 }
 
@@ -157,7 +157,7 @@ function yellowCyclists(){
         player2.scale =0.06;
         player2.velocityX = -(6 + 2*distance/150);
         player2.addAnimation("opponentPlayer2",oppYellow1Img);
-        player2.setLifetime=170;
+        player2.lifetime=300;
         yellowCG.add(player2);
 }
 
@@ -166,7 +166,7 @@ function redCyclists(){
         player3.scale =0.06;
         player3.velocityX = -(6 + 2*distance/150);
         player3.addAnimation("opponentPlayer3",oppRed1Img);
-        player3.setLifetime=170;
+        player3.lifetime=300;
         redCG.add(player3);
 }
 
